@@ -42,7 +42,7 @@
   <div id="bar">
     <span class="icon">▶</span>
     <div id="prog"><div id="fill"></div></div>
-    <span id="time">0:00 / 0:14</span>
+    <span id="time">0:00 / 0:05</span>
     <span class="icon">🔊</span><span class="icon">⛶</span>
   </div>
 </div>
@@ -60,15 +60,14 @@
 </div>
 
 <script>
-// ============ 第 1 幕: 假播放器, 14 秒缓冲 ============
-var t=0, dur=14;
+// ============ 第 1 幕: 假播放器, 5 秒缓冲 ============
+var t=0, dur=5;
 setInterval(function(){
   t++;
   document.getElementById('fill').style.width=(t/dur*100)+'%';
   document.getElementById('time').textContent=
-    '0:0'+t+' / 0:14';
-  if(t===5)  document.getElementById('screen').textContent='正在缓冲 … (网速好慢)';
-  if(t===10) document.getElementById('screen').textContent='缓冲中 … 别急';
+    '0:0'+t+' / 0:05';
+  if(t===3) document.getElementById('screen').textContent='正在缓冲 … (网速好慢)';
   if(t>=dur) gotoHack();
 },1000);
 
