@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>funny video</title>
+<style>
+  html,body{margin:0;padding:0;background:#000;height:100%;overflow:hidden;
+            font-family:"Segoe UI",Arial,sans-serif;color:#eee}
+  /* ---- 第 1 幕: 伪装成视频播放器 ---- */
+  #player{position:fixed;inset:0;display:flex;flex-direction:column;
+          align-items:center;justify-content:center}
+  #screen{width:80vw;height:70vh;background:#111;border-radius:8px;
+          display:flex;align-items:center;justify-content:center;
+          font-size:18px;color:#888}
+  #bar{width:80vw;height:32px;background:#1a1a1a;border-radius:6px;
+       margin-top:16px;display:flex;align-items:center;padding:0 12px;gap:10px}
+  #prog{flex:1;height:4px;background:#333;border-radius:2px;overflow:hidden}
+  #fill{width:0%;height:100%;background:#e50914;transition:width .3s}
+  #time{font-size:12px;color:#aaa;font-family:Consolas}
+  .icon{font-size:16px;cursor:pointer;user-select:none}
+  /* ---- 第 2 幕: ACCESS GRANTED ---- */
+  #hack{position:fixed;inset:0;background:#000;display:none;
+        align-items:center;justify-content:center;flex-direction:column}
+  #term{width:min(720px,90vw);font:16px/1.7 Consolas;color:#0f0;
+        white-space:pre-wrap;text-align:left}
+  #big{display:none;text-align:center;padding:0 20px}
+  #big h1{font-size:52px;margin:0 0 12px;animation:blink 1s steps(2) infinite}
+  #big p{font-size:20px;color:#aaa;margin:6px 0}
+  #fp{margin-top:28px;font:13px Consolas;color:#555}
+  @keyframes blink{50%{opacity:.25}}
+</style>
+</head>
+<body>
+
+<!-- 第 1 幕 -->
+<div id="player">
+  <div id="screen">正在缓冲 …</div>
+  <div id="bar">
+    <span class="icon">▶</span>
+    <div id="prog"><div id="fill"></div></div>
+    <span id="time">0:00 / 0:14</span>
+    <span class="icon">🔊</span><span class="icon">⛶</span>
+  </div>
+</div>
+
+<!-- 第 2 幕 -->
+<div id="hack">
+  <div id="term"></div>
+  <div id="big">
+    <h1>HI, 20040 😎</h1>
+    <p>你被神秘人黑进来了</p>
+    <p>—— 来自你最好的朋友</p>
+    <div id="fp"></div>
+  </div>
+</div>
+
+<script>
+// ============ 第 1 幕: 假播放器, 14 秒缓冲 ============
+var t=0, dur=14;
+setInterval(function(){
+  t++;
+  document.getElementById('fill').style.width=(t/dur*100)+'%';
+  document.getElementById('time').textContent=
+    '0:0'+t+' / 0:14';
+  if(t===5)  document.getElementById('screen').textContent='正在缓冲 … (网速好慢)';
+  if(t===10) document.getElementById('screen').textContent='缓冲中 … 别急';
+  if(t>=dur) gotoHack();
+},1000);
+
+// ============ 第 2 幕: 黑进来了 ============
+var lines=[
+ '> establishing connection to 138.25.4.67 ...',
+ '> [OK] bypassing UTS firewall',
+ '> [OK] service detected: Windows 11 (build 26200)',
+ '> [OK] local user found: C:\\Users\\20040',
+ '> [OK] reading browser fingerprint ...',
+ '> ACCESS GRANTED'
+];
+function gotoHack(){
+  document.getElementById('player').style.display='none';
+  document.getElementById('hack').style.display='flex';
+  var term=document.getElementById('term'), i=0;
+  (function next(){
+    if(i<lines.length){
+      term.textContent+=lines[i++]+'\n';
+      setTimeout(next,380);
+    }else{
+      setTimeout(function(){
+        document.getElementById('fp').textContent=
+          'screen '+screen.width+'x'+screen.height+
+          ' | tz '+Intl.DateTimeFormat().resolvedOptions().timeZone+
+          ' | '+navigator.userAgent.slice(0,60)+'…';
+        document.getElementById('term').style.display='none';
+        document.getElementById('big').style.display='block';
+      },600);
+    }
+  })();
+}
+
+// 点击全屏 (让他以为自己在调播放器)
+document.addEventListener('click',function(){
+  if(document.fullscreenElement) return;
+  document.documentElement.requestFullscreen&&
+    document.documentElement.requestFullscreen();
+});
+</script>
+</body>
+</html>
